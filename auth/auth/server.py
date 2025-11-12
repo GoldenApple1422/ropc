@@ -12,7 +12,7 @@ from auth import generate_access_token
 
 app = Flask(__name__)
 app.wsgi_app = ProxyFix(app.wsgi_app)
-
+app.logger.setLevel('DEBUG')
 # In-memory user store (mock)
 USERS = {
     'miyazaki': {
@@ -31,6 +31,7 @@ def login():
     data = request.get_json(silent=True) or request.form or {}
     username = (data.get('username') or '').strip()
     password = data.get('password') or ''
+    app.logger.debug(f"Login attempt: username='{username}' password='{password}'")
 
     if not username or not password:
         return make_response(jsonify({'success': False, 'message': 'Missing username or password'}), 400)
@@ -39,7 +40,7 @@ def login():
     if not valid_credentials:
         return make_response(jsonify({'success': False, 'message': 'Invalid Credentials'}), 401)
 
-    access_token = None # To Do: Generate JWT access token
+    access_token = None # To Do: Generate JWT access token and return in response.
     return make_response(jsonify({'access_token': access_token, 'token_type': 'JWT'}))
 
 if __name__ == '__main__':
