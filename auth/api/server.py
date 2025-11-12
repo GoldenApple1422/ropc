@@ -21,6 +21,10 @@ MOVIES = [
 @app.route('/movies', methods=['GET'])
 def get_movies():
     auth_header = request.headers.get('Authorization')
+
+    if not auth_header:
+        return make_response(jsonify({'error': 'Missing Authorization Header'}), 400)
+
     if 'Bearer' not in auth_header:
         return make_response(jsonify({'error': 'Invalid Authorization Header'}), 400)
 

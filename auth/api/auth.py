@@ -8,7 +8,7 @@ LIFE_SPAN = 600 # 10 minutes
 
 def verify_access_token(token):
   # To Do: Verify JWT access token
-  return True
+  return False
 
 
 if __name__ == "__main__":
