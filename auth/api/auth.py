@@ -1,0 +1,16 @@
+import jwt
+import cryptography
+import time
+
+ISSUER = '[Your Issuer]'
+LIFE_SPAN = 600 # 10 minutes
+
+
+def verify_access_token(token):
+  # To Do: Verify JWT access token
+  return True
+
+
+if __name__ == "__main__":
+  print(verify_access_token("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJlbGxpZS1hdXRoLXNlcnZlciIsImV4cCI6MTc2Mjc5Nzc0OS4zMDM3ODk0fQ._aH13RjQjRZ2C0gl3ryNSmQf4qcBNklAwTUh6JDLKWI"))
+
