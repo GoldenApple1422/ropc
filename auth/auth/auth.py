@@ -4,7 +4,7 @@ import time
 
 ISSUER = '[Your Issuer]'
 
-def generate_access_token(uid):
+def generate_access_token():
   # To Do: Generate JWT access token
   token = None
   return token
