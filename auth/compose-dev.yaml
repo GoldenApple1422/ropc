@@ -1,0 +1,13 @@
+services:
+  api:
+    command: ["gunicorn", "--bind", "0.0.0.0:8000", "--reload", "server:app", "--workers", "2", "--threads", "4"]
+    volumes:
+     - ./api/:/app/
+  auth:
+    command: ["gunicorn", "--bind", "0.0.0.0:8000", "--reload", "server:app", "--workers", "2", "--threads", "4"]
+    volumes:
+     - ./auth/:/app/
+  frontend:
+    volumes:
+      - ./frontend/public:/usr/share/nginx/html:ro
+      - ./frontend/nginx.conf:/etc/nginx/nginx.conf.d/default.conf:ro
