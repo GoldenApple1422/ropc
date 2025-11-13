@@ -1,0 +1,52 @@
+<!-- Frontend for Resource Owner Password Credentials demo -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ROPC Demo — Login</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>ROPC Demo — Resource Owner Password Credentials</h1>
+        <div class="small">Demo frontend using plain JS + fetch</div>
+      </div>
+
+      <div class="card form">
+        <form id="loginForm">
+          <div class="field">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" autocomplete="username" />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" />
+          </div>
+          <div class="actions">
+            <button type="submit">Login</button>
+            <button type="button" class="secondary" id="btnLogout">Logout</button>
+            <div style="flex:1"></div>
+            <button type="button" class="secondary" id="btnMovies">Call /movies</button>
+          </div>
+        </form>
+
+        <div class="note">
+          <div id="status" class="small">Not logged in</div>
+          <div class="small">Access Token</div>
+          <div id="token" class="token"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="small">Protected API: /movies</div>
+        <ul id="movies" class="movies-list"></ul>
+      </div>
+
+      <div class="footer small">This demo sends credentials to <code>/auth/login</code> and calls <code>/movies</code> using the returned JWT.</div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
