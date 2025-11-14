@@ -39,13 +39,15 @@ async function doLogin(ev) {
     if (!res.ok) {
       setStatus(data.message || data.error || 'Login failed', true);
       //To Do : Clear saved access token
+      saveToken(null)
       return;
     }
 
     //To Do : Save the access token
-
+    saveToken(data.access_token);
     setStatus('Login successful');
   } catch (err) {
+    saveToken(null);
     setStatus('Network error during login', true);
     console.error(err);
   }
@@ -54,9 +56,9 @@ async function doLogin(ev) {
 async function callMovies() {
   setStatus('Fetching movies...');
   //To Do: Get the saved access token
-
+  token = getToken();
   try {
-    const res = await fetch('/movies');
+    const res = await fetch('/movies', {headers: { 'Authorization': 'Bearer '+token}});
     //To Do: Add Authorization header with Bearer token
 
     if (res.status === 401) {

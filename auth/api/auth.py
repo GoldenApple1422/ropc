@@ -1,14 +1,16 @@
 import jwt
 import cryptography
 import time
-
 ISSUER = '[Your Issuer]'
 LIFE_SPAN = 600 # 10 minutes
 
 
 def verify_access_token(token):
-  # To Do: Verify JWT access token
-  return False
+  try:
+    decoded = jwt.decode(token, "super-secret", ["HS256"])
+    return decoded
+  except (jwt.InvalidTokenError, jwt.ExpiredSignatureError):
+    return False
 
 
 if __name__ == "__main__":
