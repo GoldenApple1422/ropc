@@ -40,7 +40,7 @@ def login():
     if not valid_credentials:
         return make_response(jsonify({'success': False, 'message': 'Invalid Credentials'}), 401)
 
-    access_token = None # To Do: Generate JWT access token and return in response.
+    access_token = generate_access_token(USERS.get(username).get('uid')) # To Do: Generate JWT access token and return in response.
     return make_response(jsonify({'access_token': access_token, 'token_type': 'JWT'}))
 
 if __name__ == '__main__':
