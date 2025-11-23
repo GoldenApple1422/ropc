@@ -1,13 +1,16 @@
 import jwt
 import cryptography
 import time
+import os
 ISSUER = '[Your Issuer]'
 LIFE_SPAN = 600 # 10 minutes
-
+PK_PATH = os.getenv("PUBLIC_KEY_PATH")
 
 def verify_access_token(token):
+  with open(PK_PATH, 'r') as f:
+    SECRET = f.read()
   try:
-    decoded = jwt.decode(token, "super-secret", ["HS256"])
+    decoded = jwt.decode(token, SECRET, algorithms="RS256")
     return decoded
   except (jwt.InvalidTokenError, jwt.ExpiredSignatureError):
     return False
