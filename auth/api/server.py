@@ -8,7 +8,7 @@ from auth import verify_access_token
 
 app = Flask(__name__)
 app.wsgi_app = ProxyFix(app.wsgi_app)
-app.logger.setLevel('INFO')
+app.logger.setLevel('DEBUG')
 MOVIES = [
         {"id": 1, "uid": 1, "title": "Nausicaä of the Valley of the Wind", "year": 1984},
         {"id": 2, "uid": 1, "title": "Castle in the Sky", "year": 1986},
@@ -32,9 +32,12 @@ def get_movies():
     verified_token = verify_access_token(access_token)
     if not verified_token:
         return make_response(jsonify({'error': 'Access Token is Invalid'}), 401)
+    app.logger.debug("Verified token: " + str(verified_token))
+    
+    uid = verified_token.get('uid')
+    movies = [m for m in MOVIES if m.get('uid') == uid]
 
-
-    return make_response(jsonify({'results': MOVIES}))
+    return make_response(jsonify({'results': movies}))
 
 if __name__ == '__main__':
     app.run(host='127.0.0.1', port=8000, debug=True)
